@@ -9,7 +9,7 @@ A move deletes an entire maximal constant run of length at least two. A winning 
 | Declaration | Manuscript | Result |
 | --- | --- | --- |
 | `SameGamePalomar.winning_series` | Theorem 1 | For every alphabet of size at least three, the distinct winning-word generating series is not D-finite and the sequence satisfies no nontrivial eventual recurrence with complex polynomial coefficients. |
-| `SameGamePalomar.prime_sections` | Theorem 3 | Uniform prime-section congruences for exponentially bounded signed integer sequences with the exceptional primes having summable reciprocals. |
+| `SameGamePalomar.prime_sections` | Theorem 3 | Let a and b be signed integer sequences with at most exponential growth. Assume a satisfies a nontrivial eventual recurrence with integer polynomial coefficients, and, for each fixed positive n, a(pn) ≡ b(n) modulo p holds for all sufficiently large primes p. Then b also satisfies a nontrivial eventual polynomial recurrence, and there is a constant c > 0 such that a(pn) ≡ b(n) modulo p holds simultaneously for every positive integer n ≤ cp, for all primes outside an exceptional set with summable reciprocals. |
 | `SameGamePalomar.first_win` | Theorem 4 | An explicit ternary construction with polynomially bounded length and finite first winning exponent greater than 2^(m^3). |
 | `SameGamePalomar.winning_language` | Corollary 18 | Context-freeness, inherent ambiguity and exclusion of grammars satisfying the stated rightmost-handle LR(k) condition. |
 

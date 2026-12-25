@@ -8,9 +8,15 @@ project:
     series counting distinct words reducible to the empty word by deleting entire
     maximal constant runs of length at least two is not D-finite. Its coefficient
     sequence satisfies no nontrivial eventual linear recurrence with complex
-    polynomial coefficients. The entry also formalizes uniform prime-section
-    congruences for signed integer sequences with at most exponential growth,
-    finite first winning exponents greater than 2^(m^3) for ternary words of
+    polynomial coefficients. The entry also formalizes the following prime-section theorem. Let a and b be
+    signed integer sequences with at most exponential growth. Assume a satisfies a
+    nontrivial eventual recurrence with integer polynomial coefficients and that,
+    for every fixed positive integer n, a(pn) is congruent to b(n) modulo p for
+    all sufficiently large primes p. Then b satisfies a nontrivial eventual
+    recurrence with integer polynomial coefficients. There is a constant c > 0
+    for which the congruence holds simultaneously at every positive integer
+    n ≤ cp for each prime outside an exceptional set with summable reciprocals.
+    The entry further formalizes finite first winning exponents greater than 2^(m^3) for ternary words of
     explicitly bounded length, and the inherent ambiguity of the winning
     language with the stated LR(k) handle condition. The source is the exact
     published version-one proof, migrated to the Lean module system.
