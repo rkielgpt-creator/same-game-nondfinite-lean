@@ -1,0 +1,15 @@
+{
+  "challenge_module": "SameGameChallenge",
+  "solution_module": "SameGameSolution",
+  "theorem_names": [
+    "SameGamePalomar.winning_series",
+    "SameGamePalomar.prime_sections",
+    "SameGamePalomar.first_win",
+    "SameGamePalomar.winning_language"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

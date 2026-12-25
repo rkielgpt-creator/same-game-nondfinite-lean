@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: "Non-D-finiteness of the winning-word series for one-dimensional Same Game"
+  description: >-
+    Formalization of the four principal results of Ryan Kielhorn's manuscript dated
+    15 December 2026 (Zenodo DOI 10.5281/zenodo.25265688).
+    For every fixed alphabet of at least three letters, the ordinary generating
+    series counting distinct words reducible to the empty word by deleting entire
+    maximal constant runs of length at least two is not D-finite. Its coefficient
+    sequence satisfies no nontrivial eventual linear recurrence with complex
+    polynomial coefficients. The entry also formalizes uniform prime-section
+    congruences for signed integer sequences with at most exponential growth,
+    finite first winning exponents greater than 2^(m^3) for ternary words of
+    explicitly bounded length, and the inherent ambiguity of the winning
+    language with the stated LR(k) handle condition. The source is the exact
+    published version-one proof, migrated to the Lean module system.
+  authors: ["Ryan Kielhorn"]
+  responsible_maintainers: ["Ryan Kielhorn"]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.CO, cs.FL]
+  msc2020: [05A15, 68Q45, 13F25]
+sources:
+  - title: "Non-D-finiteness of the winning-word series for one-dimensional Same Game"
+    authors: ["Ryan Kielhorn"]
+    type: paper
+    relationship: formalizes
+    id: "https://doi.org/10.5281/zenodo.25265688"
+    note: "Version one, Theorems 1, 3 and 4 and Corollary 18. Original source and verification records are in the public supplement."
+  - title: "The complexity of Clickomania"
+    authors: ["T. C. Biedl", "E. D. Demaine", "M. L. Demaine", "R. Fleischer", "L. Jacobsen", "J. I. Munro"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/cs/0107031"
+    note: "Context-free recognition grammar and the motivating question about LR(k) grammars."
+  - title: "Counting the number of winning binary strings in the 1-dimensional Same Game"
+    authors: ["C. Burns", "B. Purcell"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1080/00150517.2007.12428215"
+    note: "Binary case, which contrasts with non-D-finiteness for three or more letters."
+  - title: "The algebraic theory of context-free languages"
+    authors: ["N. Chomsky", "M. P. Schützenberger"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1016/S0049-237X(08)72023-8"
+    note: "Background for algebraic generating series and unambiguous context-free grammars."
+  - title: "Algebraic independence of G-functions and congruences à la Lucas"
+    authors: ["B. Adamczewski", "J. P. Bell", "É. Delaygue"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.24033/asens.2392"
+  - title: "Gauss congruences for rational functions in several variables"
+    authors: ["F. Beukers", "M. Houben", "A. Straub"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.4064/aa170614-13-7"
+  - title: "Rational indexes of generators of the cone of context-free languages"
+    authors: ["L. Pierre"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1016/0304-3975(92)90269-L"
+related_formalizations:
+  - title: "Original version-one Lean supplement"
+    authors: ["Ryan Kielhorn"]
+    id: "https://doi.org/10.5281/zenodo.25265688"
+    relationship: adapts
+    note: "Migration of the exact published proof sources, not unpublished subsequent research."
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  scope: "Theorems 1, 3 and 4 and Corollary 18 as stated in the original formalization."
+  main_results:
+    - declaration: "SameGamePalomar.winning_series"
+      file: "SameGameSolution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "SameGamePalomar.prime_sections"
+      file: "SameGameSolution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "SameGamePalomar.first_win"
+      file: "SameGameSolution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "SameGamePalomar.winning_language"
+      file: "SameGameSolution.lean"
+      comparator_config: "comparator.json"
+fidelity:
+  divergences: "Only the four selected published propositions are compared. The explicit ternary length bound and the exact formal LR(k) condition are retained. No complexity claim for unrestricted polynomial counting is made."
+automation:
+  methods:
+    - method: agent
+      tool_setup: "Original manuscript credits Claude Fable 5.2 and GPT Astra 6.3 with nearly all discovery and proof development under Ryan Kielhorn's direction, including the Lean formalization and manuscript preparation."
+    - method: agent
+      tool_setup: "ChatGPT Dot prepared the current Lean module-system migration and independent Challenge statement file from the published version-one archive."
+review:
+  status: agent-reviewed
+  notes: "The exact original release includes the original Lean dependency and kernel replay. The modern Lean build passed. Independently compiled Challenge and Solution exports passed theorem-type and axiom comparison; the exact proof export passed Lean, NanoDa and con-ron verified replay locally. Palomar independently verifies its own pinned submission. No human referee decision is claimed."

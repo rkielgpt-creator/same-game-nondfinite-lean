@@ -1,0 +1,32 @@
+import SameGame
+import Lean.Util.CollectAxioms
+open Lean
+#print axioms SameGame.Binary.overlap
+#print axioms SameGame.Binary.length_obstruction
+#print axioms SameGame.RankOne.example_at_rank_one
+run_cmd do
+  let env ← getEnv
+  let mut modules : Nat := 0
+  let mut decls : Nat := 0
+  let mut aux : Nat := 0
+  let allowed := [`propext, `Classical.choice, `Quot.sound]
+  let mut reached : NameSet := {}
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`SameGame).isPrefixOf mod then
+      modules := modules + 1
+      for info in data.constants do
+        let name := info.name
+        if info.isUnsafe || info.isPartial then
+          aux := aux + 1
+          continue
+        if let .axiomInfo _ := info then throwError "Project axiom {name}"
+        decls := decls + 1
+        let axs ← Lean.collectAxioms name
+        for name in axs do
+          unless allowed.contains name do throwError "Unexpected axiom {name}"
+          reached := reached.insert name
+  unless modules == 122 do throwError "Incomplete project import closure: {modules}"
+  if decls == 0 then throwError "No declarations audited"
+  logInfo m!"Audited {decls} safe declarations in {modules} project modules."
+  logInfo m!"Excluded {aux} unsafe/partial compiler declarations."
+  logInfo m!"Axioms reached: {reached.toArray}"
